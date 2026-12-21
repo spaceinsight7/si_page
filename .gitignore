@@ -1,0 +1,6 @@
+# 편집기·OS 임시 파일
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/

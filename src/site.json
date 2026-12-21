@@ -1,0 +1,17 @@
+{
+  "name": "스페이스인사이트",
+  "nameEn": "SpaceInsight",
+  "url": "https://www.spaceinsight.co.kr",
+  "description": "빅데이터·공간정보 분석, 인공지능 기반 기술 연구, 도시·교통 첨단기술 정책 컨설팅 — 주식회사 스페이스인사이트",
+  "logoWhite": "94df438943e0c.png",
+  "logoColor": "d84d73937fead.png",
+  "ogImage": "c610658ac6ea3.png",
+  "company": {
+    "name": "주식회사 스페이스인사이트(SpaceInsight Co., Ltd.)",
+    "ceo": "송재인",
+    "bizNo": "201-88-02327",
+    "address": "07788 서울특별시 강서구 마곡서로 152, 두산더랜드타워 809~810호",
+    "tel": "0507-1362-6251",
+    "email": ""
+  }
+}
