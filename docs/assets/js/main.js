@@ -56,6 +56,45 @@
     t.style.paddingRight = getComputedStyle(t).columnGap;
   });
 
+  /* 실적 갤러리: 한 줄로 보이고 화살표·자동으로 옆으로 넘어감 (마우스를 올리면 멈춤) */
+  document.querySelectorAll('.svc__row').forEach(function (row) {
+    var wrap = row.parentNode;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = false, timer;
+    var max = function () { return row.scrollWidth - row.clientWidth; };
+    var step = function () {
+      var a = row.querySelector('a');
+      return a ? a.getBoundingClientRect().width + (parseFloat(getComputedStyle(row).columnGap) || 0) : row.clientWidth;
+    };
+    var go = function (dir, page) {
+      var m = max(), x = row.scrollLeft, s = step();
+      var d = page ? Math.max(s, Math.floor((row.clientWidth + 4) / s) * s) : s;
+      var t = dir > 0 ? (x >= m - 4 ? 0 : Math.min(m, x + d)) : (x <= 4 ? m : Math.max(0, x - d));
+      row.scrollTo({ left: t, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    var play = function () {
+      clearInterval(timer);
+      if (reduce) return;
+      timer = setInterval(function () { if (!paused && !document.hidden && max() > 4) go(1, false); }, 3000);
+    };
+    [['prev', '이전', '‹', -1], ['next', '다음', '›', 1]].forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'svc__arrow svc__arrow--' + b[0];
+      btn.setAttribute('aria-label', b[1] + ' 실적 보기');
+      btn.textContent = b[2];
+      btn.addEventListener('click', function () { go(b[3], true); play(); });
+      wrap.appendChild(btn);
+    });
+    var update = function () { wrap.classList.toggle('is-static', max() <= 4); };
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { wrap.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    ['mouseleave', 'focusout', 'touchend'].forEach(function (ev) { wrap.addEventListener(ev, function () { paused = false; }, { passive: true }); });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+    play();
+  });
+
   /* 스크롤 등장 효과 */
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
